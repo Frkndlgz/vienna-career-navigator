@@ -1,55 +1,76 @@
 # Vienna Career Navigator
 
-Vienna Career Navigator is a data analysis and business intelligence project designed to explore job market trends in Vienna.
+Vienna Career Navigator is a full-stack career analytics platform developed to explore job opportunities, salary information, language requirements and in-demand skills in Vienna.
 
-The project analyzes sample Business Analyst and Data Analyst job listings to identify:
+## Live Demo
 
-- Most in-demand technical skills
-- Average annual salary
-- Junior-level job opportunities
-- German language requirements
-- Remote and hybrid working options
+https://vienna-career-navigator.onrender.com/
 
-## Project Objective
+## API Documentation
 
-The main purpose of this project is to understand which skills are most frequently required for Business Analyst and Data Analyst roles in Vienna.
+https://vienna-career-navigator.onrender.com/docs
 
-The project also demonstrates practical skills in:
+## Project Overview
+
+The platform collects verified job listing data and presents it through a responsive web interface.
+
+Users can:
+
+- Explore current job listings
+- Search by job title or company
+- Filter by experience level
+- Filter by remote, hybrid or on-site work type
+- Filter by German language requirement
+- View salary information
+- Analyze in-demand technical skills
+- Open original job application pages
+
+## Technology Stack
+
+### Frontend
+
+- HTML5
+- CSS3
+- JavaScript
+
+### Backend
 
 - Python
-- Pandas
-- Excel
-- Data cleaning
-- Data analysis
-- Power BI
-- Business intelligence
-- Data visualization
+- FastAPI
+- Uvicorn
+- Pydantic
 
-## Technologies Used
+### Database
 
-- Python
+- SQLite
+- SQLAlchemy ORM
+
+### Data Analysis
+
 - Pandas
-- OpenPyXL
 - Microsoft Excel
 - Power BI
-- Visual Studio Code
 
-## Project Structure
+### Deployment
+
+- GitHub
+- Render
+
+## Application Architecture
 
 ```text
-vienna-career-navigator/
-│
-├── data/
-│   └── raw_job_listings.xlsx
-│
-├── output/
-│   ├── cleaned_job_listings.xlsx
-│   └── skill_summary.csv
-│
-├── src/
-│   └── analyze_jobs.py
-│
-├── dashboard/
-│   └── vienna_career_dashboard.pbix
-│
-└── README.md
+Verified Job Listings
+        ↓
+CSV Data Source
+        ↓
+Python Import Script
+        ↓
+SQLite Database
+        ↓
+SQLAlchemy ORM
+        ↓
+FastAPI REST API
+        ↓
+HTML, CSS and JavaScript Frontend
+        ↓
+Live Render Deployment
