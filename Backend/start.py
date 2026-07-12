@@ -1,3 +1,4 @@
+import os
 import subprocess
 import sys
 
@@ -21,13 +22,23 @@ def prepare_database() -> None:
         database.close()
 
     if existing_job is None:
-        print("Database is empty. Importing verified job listings...")
+        print(
+            "Database is empty. "
+            "Importing verified job listings..."
+        )
         import_jobs()
     else:
-        print("Database already contains job listings.")
+        print(
+            "Database already contains job listings."
+        )
 
 
 def start_server() -> None:
+    port = os.environ.get(
+        "PORT",
+        "10000",
+    )
+
     command = [
         sys.executable,
         "-m",
@@ -36,7 +47,7 @@ def start_server() -> None:
         "--host",
         "0.0.0.0",
         "--port",
-        "10000",
+        port,
     ]
 
     subprocess.run(
