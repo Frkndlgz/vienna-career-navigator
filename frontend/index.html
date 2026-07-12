@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Explore Vienna job market trends, salaries and in-demand skills."
+    >
+
+    <title>Vienna Career Navigator</title>
+
+    <link
+        rel="stylesheet"
+        href="/static/style.css"
+    >
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container navigation">
+            <a class="logo" href="/">
+                Vienna Career Navigator
+            </a>
+
+            <nav>
+                <a href="#overview">Overview</a>
+                <a href="#skills">Skills</a>
+                <a href="#jobs">Jobs</a>
+                <a href="/docs" target="_blank">API</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container hero-content">
+                <div>
+                    <p class="eyebrow">
+                        Vienna Job Market Intelligence
+                    </p>
+
+                    <h1>
+                        Build the right skills for your next career move.
+                    </h1>
+
+                    <p class="hero-description">
+                        Explore job listings, salary information,
+                        language requirements and the most requested
+                        technical skills in Vienna.
+                    </p>
+
+                    <a class="primary-button" href="#jobs">
+                        Explore Job Listings
+                    </a>
+                </div>
+
+                <div class="hero-panel">
+                    <p class="panel-label">
+                        Live API Status
+                    </p>
+
+                    <div class="status-row">
+                        <span class="status-dot"></span>
+                        <span id="api-status">
+                            Checking backend...
+                        </span>
+                    </div>
+
+                    <p class="panel-note">
+                        Data is loaded directly from the FastAPI backend.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section
+            class="section"
+            id="overview"
+        >
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">Market Overview</p>
+                    <h2>Vienna career data at a glance</h2>
+                </div>
+
+                <div class="stats-grid">
+                    <article class="stat-card">
+                        <span class="stat-label">
+                            Total Job Listings
+                        </span>
+
+                        <strong
+                            class="stat-number"
+                            id="total-jobs"
+                        >
+                            0
+                        </strong>
+                    </article>
+
+                    <article class="stat-card">
+                        <span class="stat-label">
+                            Average Salary
+                        </span>
+
+                        <strong
+                            class="stat-number"
+                            id="average-salary"
+                        >
+                            —
+                        </strong>
+                    </article>
+
+                    <article class="stat-card">
+                        <span class="stat-label">
+                            Junior Roles
+                        </span>
+
+                        <strong
+                            class="stat-number"
+                            id="junior-jobs"
+                        >
+                            0
+                        </strong>
+                    </article>
+
+                    <article class="stat-card">
+                        <span class="stat-label">
+                            No German Required
+                        </span>
+
+                        <strong
+                            class="stat-number"
+                            id="no-german-jobs"
+                        >
+                            0
+                        </strong>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section
+            class="section section-muted"
+            id="skills"
+        >
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">Skill Analysis</p>
+                    <h2>Most in-demand skills</h2>
+
+                    <p>
+                        Skill demand is calculated from the jobs
+                        currently stored in the project database.
+                    </p>
+                </div>
+
+                <div
+                    class="skills-list"
+                    id="skills-list"
+                >
+                    <p class="loading-message">
+                        Loading skill analysis...
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section
+            class="section"
+            id="jobs"
+        >
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">Job Listings</p>
+                    <h2>Explore current opportunities</h2>
+                </div>
+
+                <div class="filters">
+                    <label>
+                        Search
+
+                        <input
+                            type="search"
+                            id="search-input"
+                            placeholder="Job title or company"
+                        >
+                    </label>
+
+                    <label>
+                        Experience
+
+                        <select id="experience-filter">
+                            <option value="">
+                                All levels
+                            </option>
+
+                            <option value="junior">
+                                Junior
+                            </option>
+
+                            <option value="mid">
+                                Mid
+                            </option>
+
+                            <option value="senior">
+                                Senior
+                            </option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Work Type
+
+                        <select id="remote-filter">
+                            <option value="">
+                                All types
+                            </option>
+
+                            <option value="remote">
+                                Remote
+                            </option>
+
+                            <option value="hybrid">
+                                Hybrid
+                            </option>
+
+                            <option value="on-site">
+                                On-site
+                            </option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Language
+
+                        <select id="german-filter">
+                            <option value="">
+                                All listings
+                            </option>
+
+                            <option value="false">
+                                No German required
+                            </option>
+
+                            <option value="true">
+                                German required
+                            </option>
+                        </select>
+                    </label>
+                </div>
+
+                <div
+                    class="jobs-grid"
+                    id="jobs-container"
+                >
+                    <p class="loading-message">
+                        Loading job listings...
+                    </p>
+                </div>
+
+                <p
+                    class="empty-message hidden"
+                    id="empty-message"
+                >
+                    No job listings match these filters.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <div>
+                <strong>Vienna Career Navigator</strong>
+
+                <p>
+                    Python, FastAPI, SQLAlchemy,
+                    SQLite and JavaScript portfolio project.
+                </p>
+            </div>
+
+            <a
+                href="https://github.com/Frkndlgz/vienna-career-navigator"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                View GitHub Repository
+            </a>
+        </div>
+    </footer>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
